@@ -11,12 +11,18 @@ import ContactSection from './components/ContactSection';
 import SkillsPage from './components/SkillsPage';
 import { projects, otherProjects, skills, experience, otherExperience, contact } from './portfolioData';
 import ResumeButton from './components/ResumeButton';
+import BootScreen from './components/BootScreen';
 
 function App() {
+  const [isBooting, setIsBooting] = useState(true);
   const [route, setRoute] = useState({
     pathname: window.location.pathname,
     search: window.location.search,
   });
+
+  const finishBoot = useCallback(() => {
+    setIsBooting(false);
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
@@ -43,6 +49,10 @@ function App() {
   }, []);
 
   const isSkillsPage = route.pathname === '/skills';
+
+  if (isBooting) {
+    return <BootScreen onComplete={finishBoot} />;
+  }
 
   if (isSkillsPage) {
     return (
