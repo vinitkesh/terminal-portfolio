@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import Draggable from 'react-draggable'
 import gsap from 'gsap';
 import { contact } from './portfolioData';
