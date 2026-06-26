@@ -1,10 +1,12 @@
 /* eslint-disable react/prop-types */
 import { useMemo } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import WindowCard from './WindowCard';
 
-const SkillsPage = ({ projects = [], experiences = [], skills = {}, search = '', onNavigate = null }) => {
-  const params = new URLSearchParams(search);
-  const selectedSkill = params.get('skill');
+const SkillsPage = ({ projects = [], experiences = [], skills = {} }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const selectedSkill = searchParams.get('skill');
 
   const allSkills = useMemo(() => {
     const projectSkills = projects.flatMap((project) => [
@@ -34,11 +36,8 @@ const SkillsPage = ({ projects = [], experiences = [], skills = {}, search = '',
   const visibleSkills = selectedSkill && allSkills.includes(selectedSkill) ? [selectedSkill] : allSkills;
 
   const goTo = (to) => {
-    if (onNavigate) {
-      onNavigate(to);
-      return;
-    }
-    window.location.href = to;
+    navigate(to);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   return (
