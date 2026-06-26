@@ -62,41 +62,46 @@ const SkillsPage = ({ projects = [], experiences = [], skills = {} }) => {
             </div>
           </div>
 
-          <div className="mb-6 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => goTo('/skills')}
-              className={`rounded border px-2 py-1 text-xs transition ${
-                !selectedSkill
-                  ? 'border-blue-300 bg-[#172744] text-blue-100'
-                  : 'border-[#22314f] bg-[#111b31] text-blue-200 hover:border-blue-300'
-              }`}
-            >
-              all skills
-            </button>
-            {allSkills.map((skill) => {
-              const linked = skillsToLinks[skill] || { projects: [], experiences: [] };
-              const instanceCount = linked.projects.length + linked.experiences.length;
+          <details className="mb-6 rounded border border-[#1d2536] bg-[#0a0f19] p-3">
+            <summary className="cursor-pointer text-xs uppercase tracking-wide text-gray-400">
+              All skills ({allSkills.length})
+            </summary>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => goTo('/skills')}
+                className={`rounded border px-2 py-1 text-xs transition ${
+                  !selectedSkill
+                    ? 'border-blue-300 bg-[#172744] text-blue-100'
+                    : 'border-[#22314f] bg-[#111b31] text-blue-200 hover:border-blue-300'
+                }`}
+              >
+                all skills
+              </button>
+              {allSkills.map((skill) => {
+                const linked = skillsToLinks[skill] || { projects: [], experiences: [] };
+                const instanceCount = linked.projects.length + linked.experiences.length;
 
-              return (
-                <button
-                  type="button"
-                  key={skill}
-                  onClick={() => goTo(`/skills?skill=${encodeURIComponent(skill)}`)}
-                  className={`rounded border px-2 py-1 text-xs transition ${
-                    selectedSkill === skill
-                      ? 'border-blue-300 bg-[#172744] text-blue-100'
-                      : 'border-[#22314f] bg-[#111b31] text-blue-200 hover:border-blue-300'
-                  }`}
-                >
-                  <span>{skill}</span>
-                  {/* <span className="ml-1 rounded border border-[#2b3e62] bg-[#13213d] px-1 py-[1px] text-[10px] text-blue-200"> */}
-                    <span className='font-bold text-blue-500'>{" " +instanceCount } </span>
-                  {/* </span> */}
-                </button>
-              );
-            })}
-          </div>
+                return (
+                  <button
+                    type="button"
+                    key={skill}
+                    onClick={() => goTo(`/skills?skill=${encodeURIComponent(skill)}`)}
+                    className={`rounded border px-2 py-1 text-xs transition ${
+                      selectedSkill === skill
+                        ? 'border-blue-300 bg-[#172744] text-blue-100'
+                        : 'border-[#22314f] bg-[#111b31] text-blue-200 hover:border-blue-300'
+                    }`}
+                  >
+                    <span>{skill}</span>
+                    {/* <span className="ml-1 rounded border border-[#2b3e62] bg-[#13213d] px-1 py-[1px] text-[10px] text-blue-200"> */}
+                      <span className='font-bold text-blue-500'>{" " +instanceCount } </span>
+                    {/* </span> */}
+                  </button>
+                );
+              })}
+            </div>
+          </details>
 
           <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
             <aside className="rounded border border-[#1d2536] bg-[#0a0f19] p-4">
