@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import { useNavigate } from 'react-router-dom';
 import WindowCard from './WindowCard';
 
 const ExplorerSection = ({
@@ -8,8 +9,8 @@ const ExplorerSection = ({
   otherExperience = [],
   projects = [],
   otherProjects = [],
-  onNavigate = null,
 }) => {
+  const navigate = useNavigate();
   const sectionRefs = useRef({});
   const explorerRef = useRef(null);
   const [activeSection, setActiveSection] = useState('experience');
@@ -85,11 +86,8 @@ const ExplorerSection = ({
 
   const goToSkill = (skill) => {
     const to = `/skills?skill=${encodeURIComponent(skill)}`;
-    if (onNavigate) {
-      onNavigate(to);
-      return;
-    }
-    window.location.href = to;
+    navigate(to);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const activeSectionData = sections.find((section) => section.id === activeSection) || sections[0];

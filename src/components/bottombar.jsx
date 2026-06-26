@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useWindowManager } from "./WindowManagerContext";
 import { FiBriefcase, FiCircle, FiFolder, FiMail, FiMinimize2, FiMaximize2 } from "react-icons/fi";
 import { SiArchlinux } from "react-icons/si";
@@ -34,6 +35,8 @@ const TabIcon = ({ id }) => {
 };
 
 const Bottombar = () => {
+    const location = useLocation();
+    const navigate = useNavigate();
     const { windows, isMinimized, restoreWindow, minimizeWindow } = useWindowManager();
     const [activeWindowId, setActiveWindowId] = useState(null);
 
@@ -108,9 +111,8 @@ const Bottombar = () => {
         }
       };
 
-      if (window.location.pathname !== "/") {
-        window.history.pushState({}, "", "/");
-        window.dispatchEvent(new PopStateEvent("popstate"));
+      if (location.pathname !== "/") {
+        navigate("/");
         requestAnimationFrame(scrollHero);
         return;
       }
