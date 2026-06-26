@@ -29,6 +29,14 @@
 
 html {
     scroll-behavior: smooth;
+    background: #A7AFD4;
+}
+
+body,
+#root {
+    min-height: 100vh;
+    margin: 0;
+    background: #A7AFD4;
 }
 
 .window-spacing {

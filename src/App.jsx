@@ -50,50 +50,52 @@ function App() {
 
   const isSkillsPage = route.pathname === '/skills';
 
-  if (isBooting) {
-    return <BootScreen onComplete={finishBoot} />;
-  }
-
   if (isSkillsPage) {
     return (
-      <div className="content bg-[#A7AFD4] relative overflow-clip min-h-screen">
-        <div className='bg-img absolute'></div>
-        <SkillsPage
-          projects={[...projects, ...otherProjects]}
-          experiences={[...experience, ...otherExperience]}
-          skills={skills}
-          search={route.search}
-          onNavigate={navigate}
-        />
-        <Bottombar />
-      </div>
+      <>
+        <div className="content bg-[#A7AFD4] relative overflow-clip min-h-screen">
+          <div className='bg-img absolute'></div>
+          <SkillsPage
+            projects={[...projects, ...otherProjects]}
+            experiences={[...experience, ...otherExperience]}
+            skills={skills}
+            search={route.search}
+            onNavigate={navigate}
+          />
+          <Bottombar />
+        </div>
+        {isBooting && <BootScreen onComplete={finishBoot} />}
+      </>
     );
   }
 
   return (
-    <div className="content bg-[#A7AFD4] relative overflow-clip">
-      <div className='bg-img absolute'></div>
+    <>
+      <div className="content bg-[#A7AFD4] relative overflow-clip">
+        <div className='bg-img absolute'></div>
 
-      <div className='hero w-screen max-h-screen relative overflow-x-clip  overflow-clip '  >
-        <Analytics />
-        <div className="App max-h-screen min-h-screen overflow-clip flex items-center justify-center flex-col gap-0 ">
-          <Topbar />
-          <Terminal />
-          <TerminalMobile />
-          <Socials />
-          <ResumeButton resume={contact.resume} />
+        <div className='hero w-screen max-h-screen relative overflow-x-clip  overflow-clip '  >
+          <Analytics />
+          <div className="App max-h-screen min-h-screen overflow-clip flex items-center justify-center flex-col gap-0 ">
+            <Topbar />
+            <Terminal />
+            <TerminalMobile />
+            <Socials />
+            <ResumeButton resume={contact.resume} />
+          </div>
+        </div> 
+        <ExplorerSection
+          experience={experience}
+          otherExperience={otherExperience}
+          projects={projects}
+          otherProjects={otherProjects}
+          onNavigate={navigate}
+        />
+        <ContactSection contact={contact} />
+        <Bottombar />
         </div>
-      </div> 
-      <ExplorerSection
-        experience={experience}
-        otherExperience={otherExperience}
-        projects={projects}
-        otherProjects={otherProjects}
-        onNavigate={navigate}
-      />
-      <ContactSection contact={contact} />
-      <Bottombar />
-    </div>
+      {isBooting && <BootScreen onComplete={finishBoot} />}
+    </>
     
   );
 }
